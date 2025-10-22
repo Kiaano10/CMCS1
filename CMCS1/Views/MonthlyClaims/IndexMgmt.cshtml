@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CMCS1.Models.MonthlyClaim>
+
+@{
+    ViewData["Title"] = "My Monthly Claims";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Submit New Claim</a>
+</p>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-light">
+        <tr>
+            <th>Month</th>
+            <th>Year</th>
+            <th>Hours Worked</th>
+            <th>Hourly Rate</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Submitted At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.Month</td>
+                <td>@claim.Year</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.HourlyRate.ToString("C")</td>
+                <td>@(claim.HoursWorked * claim.HourlyRate).ToString("C")</td>
+                <td>@claim.Status</td>
+                <td>@claim.SubmittedAt.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@claim.Id" class="btn btn-sm btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

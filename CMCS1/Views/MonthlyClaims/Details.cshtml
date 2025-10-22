@@ -1,0 +1,36 @@
+﻿@model CMCS1.Models.MonthlyClaim
+
+@{
+    ViewData["Title"] = "Claim Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card p-4 shadow-sm">
+    <p><strong>Month:</strong> @Model.Month</p>
+    <p><strong>Year:</strong> @Model.Year</p>
+    <p><strong>Hours Worked:</strong> @Model.HoursWorked</p>
+    <p><strong>Hourly Rate:</strong> @Model.HourlyRate</p>
+    <p><strong>Total Amount:</strong> @(Model.HoursWorked * Model.HourlyRate)</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>Submitted At:</strong> @Model.SubmittedAt</p>
+
+    <h4 class="mt-3">Uploaded Documents</h4>
+    <ul>
+        @if (Model.Documents != null && Model.Documents.Any())
+        {
+            foreach (var doc in Model.Documents)
+            {
+                <li>
+                    <a href="~/@doc.FilePath" target="_blank">@doc.FileName</a>
+                </li>
+            }
+        }
+        else
+        {
+            <li>No documents uploaded.</li>
+        }
+    </ul>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+</div>

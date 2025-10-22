@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Contract Monthly Claim System (CMCS)";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold">Welcome to the Contract Monthly Claim System</h1>
+    <p class="lead mt-3">
+        Streamline the submission and approval of Independent Contractor monthly claims with ease.
+    </p>
+
+    <hr class="my-4" />
+
+    <div class="row mt-5 justify-content-center">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h4>Lecturers</h4>
+                <p>Submit new claims, upload documents, and track your claim status.</p>
+                <a asp-controller="MonthlyClaims" asp-action="Index" class="btn btn-primary">Go to Claims</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h4>Programme Coordinators</h4>
+                <p>Review and verify submitted claims before sending them to the Academic Manager.</p>
+                <a asp-controller="ClaimsApproval" asp-action="Pending" class="btn btn-warning">Verify Claims</a>
+
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h4>Academic Managers</h4>
+                <p>Approve verified claims for processing and final submission.</p>
+                <a asp-controller="ClaimsApproval" asp-action="Approved" class="btn btn-success">Approve Claims</a>
+            </div>
+        </div>
+    </div>
+</div>
