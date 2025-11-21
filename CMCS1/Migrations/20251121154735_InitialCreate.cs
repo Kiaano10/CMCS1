@@ -30,7 +30,6 @@ namespace CMCS1.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "TEXT", nullable: false),
-                    FullName = table.Column<string>(type: "TEXT", nullable: false),
                     UserName = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
                     Email = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
@@ -49,6 +48,40 @@ namespace CMCS1.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AuditLogs",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ClaimId = table.Column<int>(type: "INTEGER", nullable: false),
+                    Action = table.Column<string>(type: "TEXT", nullable: false),
+                    PerformedByUserId = table.Column<string>(type: "TEXT", nullable: false),
+                    Notes = table.Column<string>(type: "TEXT", nullable: true),
+                    Timestamp = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AuditLogs", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ClaimFiles",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    OriginalFileName = table.Column<string>(type: "TEXT", nullable: false),
+                    StoredFileName = table.Column<string>(type: "TEXT", nullable: false),
+                    Size = table.Column<long>(type: "INTEGER", nullable: false),
+                    ContentType = table.Column<string>(type: "TEXT", nullable: false),
+                    UploadedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ClaimFiles", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -158,59 +191,31 @@ namespace CMCS1.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "MonthlyClaims",
+                name: "Claims",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     LecturerId = table.Column<string>(type: "TEXT", nullable: false),
-                    Month = table.Column<int>(type: "INTEGER", nullable: false),
-                    Year = table.Column<int>(type: "INTEGER", nullable: false),
+                    LecturerName = table.Column<string>(type: "TEXT", nullable: false),
                     HoursWorked = table.Column<decimal>(type: "TEXT", nullable: false),
                     HourlyRate = table.Column<decimal>(type: "TEXT", nullable: false),
+                    Notes = table.Column<string>(type: "TEXT", nullable: true),
                     Status = table.Column<int>(type: "INTEGER", nullable: false),
-                    SubmittedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    ApprovedById = table.Column<string>(type: "TEXT", nullable: false),
-                    ApprovedAt = table.Column<DateTime>(type: "TEXT", nullable: true),
-                    SubmissionDate = table.Column<DateTime>(type: "TEXT", nullable: false)
+                    AutoApprovedBySystem = table.Column<bool>(type: "INTEGER", nullable: false),
+                    ClaimFileId = table.Column<int>(type: "INTEGER", nullable: true),
+                    ReviewedByUserId = table.Column<string>(type: "TEXT", nullable: true),
+                    ReviewedAt = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    SubmittedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MonthlyClaims", x => x.Id);
+                    table.PrimaryKey("PK_Claims", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_MonthlyClaims_AspNetUsers_ApprovedById",
-                        column: x => x.ApprovedById,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_MonthlyClaims_AspNetUsers_LecturerId",
-                        column: x => x.LecturerId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "MonthlyClaimDocuments",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    ClaimId = table.Column<int>(type: "INTEGER", nullable: false),
-                    FileName = table.Column<string>(type: "TEXT", nullable: false),
-                    FilePath = table.Column<string>(type: "TEXT", nullable: false),
-                    UploadedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_MonthlyClaimDocuments", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_MonthlyClaimDocuments_MonthlyClaims_ClaimId",
-                        column: x => x.ClaimId,
-                        principalTable: "MonthlyClaims",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        name: "FK_Claims_ClaimFiles_ClaimFileId",
+                        column: x => x.ClaimFileId,
+                        principalTable: "ClaimFiles",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -251,19 +256,9 @@ namespace CMCS1.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_MonthlyClaimDocuments_ClaimId",
-                table: "MonthlyClaimDocuments",
-                column: "ClaimId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_MonthlyClaims_ApprovedById",
-                table: "MonthlyClaims",
-                column: "ApprovedById");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_MonthlyClaims_LecturerId",
-                table: "MonthlyClaims",
-                column: "LecturerId");
+                name: "IX_Claims_ClaimFileId",
+                table: "Claims",
+                column: "ClaimFileId");
         }
 
         /// <inheritdoc />
@@ -285,16 +280,19 @@ namespace CMCS1.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "MonthlyClaimDocuments");
+                name: "AuditLogs");
+
+            migrationBuilder.DropTable(
+                name: "Claims");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "MonthlyClaims");
+                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "AspNetUsers");
+                name: "ClaimFiles");
         }
     }
 }

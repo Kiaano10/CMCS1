@@ -1,0 +1,33 @@
+﻿@model IEnumerable<CMCS1.Models.LecturerClaim>
+@{
+    Layout = "_Layout";
+}
+<h3>My Claims</h3>
+<p><a class="btn btn-primary" asp-action="Create">Submit New Claim</a></p>
+<table class="table table-bordered">
+    <thead><tr><th>Id</th><th>Hours</th><th>Rate</th><th>Total</th><th>Submitted</th><th>Status</th><th>File</th></tr></thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.HoursWorked</td>
+                <td>@c.HourlyRate</td>
+                <td>@c.TotalAmount.ToString("C")</td>
+                <td>@c.SubmittedAt.ToLocalTime().ToString("g")</td>
+                <td>@c.Status @if (c.AutoApprovedBySystem)
+                    {
+                        <span class="badge badge-info">Auto</span>
+                    }</td>
+                <td>@if (c.ClaimFile != null)
+                    {
+                        <a asp-controller="Claims" asp-action="Download" asp-route-id="@c.ClaimFileId">Download</a>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }</td>
+            </tr>
+        }
+    </tbody>
+</table>

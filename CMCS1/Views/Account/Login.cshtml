@@ -1,0 +1,21 @@
+﻿@model CMCS.Controllers.LoginVM
+@{
+    Layout = "_Layout";
+}
+<h3>Login</h3>
+<form asp-action="Login" method="post">
+    <div class="form-group"><label asp-for="Email"></label><input asp-for="Email" class="form-control" /></div>
+    <div class="form-group"><label asp-for="Password"></label><input asp-for="Password" class="form-control" /></div>
+    <div class="form-group form-check"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label"></label></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <button class="btn btn-primary">Login</button>
+</form>
+
+<hr />
+<p>Seeded users (demo):</p>
+<ul>
+    <li>lecturer@cmcs.local / Lecturer123! (Lecturer)</li>
+    <li>coordinator@cmcs.local / Coord123! (Coordinator)</li>
+    <li>manager@cmcs.local / Manager123! (Manager)</li>
+    <li>hr@cmcs.local / Hr123! (HR)</li>
+</ul>

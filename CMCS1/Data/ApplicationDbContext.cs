@@ -1,30 +1,17 @@
 ﻿using CMCS1.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace CMCS1.Data
 {
-    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+    public class ApplicationDbContext : IdentityDbContext
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {
-        }
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> opts) : base(opts) { }
 
-
-        public DbSet<MonthlyClaim> MonthlyClaims { get; set; }
-        public DbSet<MonthlyClaimDocument> MonthlyClaimDocuments { get; set; }
-
-
-        protected override void OnModelCreating(ModelBuilder builder)
-        {
-            base.OnModelCreating(builder);
-
-
-            builder.Entity<MonthlyClaim>()
-            .HasMany(c => c.Documents)
-            .WithOne(d => d.Claim)
-            .HasForeignKey(d => d.ClaimId)
-            .OnDelete(DeleteBehavior.Cascade);
-        }
+        public DbSet<LecturerClaim> Claims { get; set; }
+        public DbSet<ClaimFile> ClaimFiles { get; set; }
+        public DbSet<AuditLog> AuditLogs { get; set; }
     }
 }
+

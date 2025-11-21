@@ -1,3 +1,5 @@
+﻿using System;
+
 namespace CMCS1.Models
 {
     public class ErrorViewModel

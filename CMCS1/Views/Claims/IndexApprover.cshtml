@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CMCS1.Models.LecturerClaim>
+@{
+    Layout = "_Layout";
+}
+<h3>Claims (Approver)</h3>
+<table class="table table-sm table-bordered">
+    <thead><tr><th>Id</th><th>Lecturer</th><th>Hours</th><th>Rate</th><th>Total</th><th>Submitted</th><th>Status</th><th>File</th><th>Actions</th></tr></thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.LecturerName</td>
+                <td>@c.HoursWorked</td>
+                <td>@c.HourlyRate</td>
+                <td>@c.TotalAmount.ToString("C")</td>
+                <td>@c.SubmittedAt.ToLocalTime().ToString("g")</td>
+                <td>@c.Status @if (c.AutoApprovedBySystem)
+                    {
+                        <span class="badge badge-info">Auto</span>
+                    }</td>
+                <td>@if (c.ClaimFile != null)
+                    {
+                        <a asp-controller="Claims" asp-action="Download" asp-route-id="@c.ClaimFileId">Download</a>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }</td>
+                <td>
+                    @if (c.Status == CMCS1.Models.ClaimStatus.Pending)
+                    {
+                        <form asp-action="Approve" method="post" style="display:inline"><input type="hidden" name="id" value="@c.Id" /><button class="btn btn-success btn-sm">Approve</button></form>
+                        <form asp-action="Reject" method="post" style="display:inline;margin-left:6px"><input type="hidden" name="id" value="@c.Id" /><button class="btn btn-danger btn-sm">Reject</button></form>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
